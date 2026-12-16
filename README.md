@@ -1,120 +1,209 @@
-<<<<<<< HEAD
-# FruitSense — Fruit Inventory, Sales & Demand Intelligence
+# FruitSense – Fruit Inventory, Sales & Demand Intelligence System
 
-A complete, runnable full-stack implementation based on the supplied FruitSense guide.
+## 1. Project Overview
 
-## Features
-- Fruit master and vendor-specific settings
-- Purchase entry that creates dated inventory batches
-- Live stock calculated from batch quantities
-- FEFO (First Expiry, First Out) sales allocation across batches
-- Spoilage recording against a batch
-- Weekly sales analytics
-- Weighted moving-average demand forecast
-- Restocking suggestions using lead time, safety stock and target stock
-- Dashboard summary and charts
-- SQLite by default; PostgreSQL supported through `DATABASE_URL`
+FruitSense is a full-stack fruit inventory and demand intelligence system designed to help small fruit retailers manage their daily inventory, monitor sales, analyze customer demand and make better purchasing decisions.
 
-## Stack
-- Backend: Python 3.10+, FastAPI, SQLAlchemy, Pydantic
-- Frontend: React, Vite, Recharts
-- Database: SQLite by default (no separate database installation required)
+Small fruit shops often face challenges such as excess inventory, fruit spoilage, unexpected stock shortages and difficulty estimating daily demand.
 
-## Run on Windows
+FruitSense addresses these challenges by providing a centralized dashboard that helps shop managers monitor inventory, track sales, identify trends and plan restocking requirements.
 
-### 1. Backend
-Open a terminal in `fruitsense`:
+The project is being developed with real-world inventory management challenges in mind, including those investigated at Shree Fruit Center in Thane.
 
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-python -m app.seed
-uvicorn app.main:app --reload --port 8000
+## 2. Problem Statement
+
+Fruit retailers deal with perishable products whose demand and shelf life vary.
+
+For example:
+- Purchasing more bananas than required can result in overripe leftover stock.
+- Insufficient apple inventory can lead to missed sales when customer demand increases.
+- Without proper sales records, estimating the next day's purchase quantity can be difficult.
+- Manual inventory tracking can make it harder to identify sales patterns and wastage.
+
+FruitSense aims to make inventory management more organized and data-driven.
+
+## 3. Key Features
+
+### Dashboard
+- Centralized inventory overview.
+- Total stock and sales summary.
+- Key inventory performance indicators.
+- Visual charts and analytics.
+
+### Fruit Inventory Management
+- Manage individual fruit records.
+- Monitor available quantities.
+- Track inventory changes.
+- Identify low-stock products.
+
+### Purchase Management
+- Record fruit purchases.
+- Track purchase quantities and costs.
+- Maintain inventory records.
+
+### Sales Management
+- Record fruit sales.
+- Monitor sales performance.
+- Analyze fruit-wise sales trends.
+
+### Demand Forecasting
+- Analyze historical sales data.
+- Estimate future fruit demand.
+- Identify high-demand and low-demand fruits.
+
+### Restocking Recommendations
+- Identify fruits requiring replenishment.
+- Estimate suggested purchase quantities.
+- Support better inventory planning.
+
+### Spoilage Management
+- Record damaged or spoiled fruit.
+- Monitor inventory losses.
+- Identify potential wastage.
+
+### Demonstration Login
+- Login interface for manager demonstration.
+- Email and password input.
+- Show/hide password functionality.
+- Dashboard access after demonstration login.
+
+**Note:** The current demonstration login is not production-grade authentication.
+
+## 4. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Build Tool | Vite |
+| Programming Language | JavaScript |
+| UI Icons | Lucide React |
+| Charts | Recharts |
+| Backend | Python |
+| API Framework | FastAPI |
+| ORM | SQLAlchemy |
+| Data Validation | Pydantic |
+| Database | SQLite |
+| API Communication | REST API |
+
+
+## 5. Project Structure
+
+```text
+FruitSense/
+│
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── ...
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── ...
+│   ├── package.json
+│   └── ...
+│
+├── evidence/
+│
+├── research.md
+├── fieldwork.md
+├── data.csv
+├── README.md
+└── .gitignore
 ```
 
-Backend: http://localhost:8000  
-Swagger API docs: http://localhost:8000/docs
+## 6. Installation and Setup
 
-### 2. Frontend
+### Prerequisites
+
+Install the following:
+- Python 3.10 or above
+- Node.js and npm
+- Git
+
+### Backend Setup
+
+Open a terminal in the project directory.
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+If your backend uses an environment configuration file, create it using the supplied example:
+
+```bash
+copy .env.example .env
+```
+
+Start the backend using the command appropriate for your application. For a FastAPI application:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### Frontend Setup
+
 Open a second terminal:
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Frontend: http://localhost:5173
-
-## Run on macOS / Linux
-
-Backend activation:
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python -m app.seed
-uvicorn app.main:app --reload --port 8000
-```
-
-Then in another terminal:
-
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-## Database configuration
-The default `.env.example` uses SQLite:
+Open the local URL displayed by Vite in your browser.
 
-```env
-DATABASE_URL=sqlite:///./fruitsense.db
-DEFAULT_VENDOR_ID=1
-```
+## 7. How the System Works
 
-For PostgreSQL, replace it with a URL such as:
+1. The manager opens the FruitSense application.
+2. The manager enters the demonstration login credentials.
+3. The dashboard displays inventory and sales information.
+4. Fruit purchases and sales are recorded.
+5. The system analyzes available inventory and historical sales.
+6. Demand insights help identify potential stock shortages and excess inventory.
+7. Restocking recommendations support future purchasing decisions.
 
-```env
-DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/fruitsense
-```
+## 8. Real-World Fieldwork
 
-Create the PostgreSQL database `fruitsense` before starting the backend.
+The project is informed by fieldwork conducted at:
 
-## Demo data
-`python -m app.seed` creates a demo vendor, 10 fruit types, vendor settings, and a few starter purchase batches. It is safe to run more than once.
+- **Business:** Shree Fruit Center
+- **Shop owner:** Ramesh
+- **Location:** Thane, Maharashtra
+- **Visit date:** 16 December 2026
 
-## Main workflow
-1. Open **Fruits** and manage fruit types and vendor stock settings.
-2. Open **Purchases** and record incoming fruit quantities, unit cost and expiry date.
-3. Open **Sales** and record daily sold quantities. The backend consumes the oldest-expiring batches first.
-4. Open **Spoilage** to record damaged/expired stock against a batch.
-5. Open **Analytics** for weekly sales and demand forecasts.
-6. Open **Restocking** for suggested quantities.
+The investigation focuses on understanding daily fruit purchasing, inventory management, customer demand, unsold stock and fruit wastage.
 
-## API overview
-- `GET/POST/PUT /api/fruits`
-- `GET/PUT /api/vendor-fruits`
-- `GET/POST /api/purchases`
-- `GET /api/inventory`
-- `GET/POST /api/sales`
-- `GET/POST /api/spoilage`
-- `GET /api/analytics/weekly`
-- `GET /api/predictions`
-- `GET /api/restocking`
-- `GET /api/dashboard`
+The collected real-world data is documented separately in `fieldwork.md` and `data.csv`.
 
-## Notes
-- All quantities are stored in the fruit's configured unit (default: kg).
-- Expiry dates are used for FEFO allocation. Purchases with no expiry date use a calculated date based on the vendor's spoilage-days setting.
-- The forecasting engine uses a weighted moving average over recent daily sales. It is a practical baseline, not a trained machine-learning model.
-- This is a demo-ready project foundation. Before production deployment, add authentication, role-based authorization, audit logging, backups, deployment configuration and stricter operational monitoring.
-=======
-# FruitSense
->>>>>>> origin/main
+## 9. Future Enhancements
+
+- Advanced demand forecasting using machine learning.
+- Sales trend analysis by day and season.
+- Automated low-stock notifications.
+- Profit and loss analysis.
+- Supplier and purchase history management.
+- Production-grade authentication and role-based access.
+- Cloud deployment and database backups.
+
+## 10. Project Objective
+
+The main objective of FruitSense is to help small fruit retailers make better inventory decisions using their own business data.
+
+By combining inventory management, sales analysis and demand forecasting, FruitSense aims to reduce avoidable wastage, improve stock availability and support more efficient daily operations.
