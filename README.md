@@ -207,3 +207,77 @@ The collected real-world data is documented separately in `fieldwork.md` and `da
 The main objective of FruitSense is to help small fruit retailers make better inventory decisions using their own business data.
 
 By combining inventory management, sales analysis and demand forecasting, FruitSense aims to reduce avoidable wastage, improve stock availability and support more efficient daily operations.
+
+## 11. Data Analysis and Execution Output
+
+FruitSense includes a Python-based data analysis module that reads fruit inventory records from `data.csv`.
+
+The analysis is performed using Python's CSV module and collection utilities.
+
+### Execution Command
+
+```bash
+python backend/analyze_data.py
+```
+
+### Analysis Performed
+
+The program calculates:
+
+- Total purchased quantity for each fruit.
+- Total sold quantity.
+- Total spoiled quantity.
+- Average sales per record.
+- Latest closing stock.
+- Estimated next-day demand.
+- Suggested purchase quantity.
+
+### Sample Execution Output
+
+```text
+Successfully loaded 20 CSV entries.
+
+========== FRUITSENSE DEMAND ANALYSIS ==========
+
+Fruit: Mango
+Number of records: 5
+Total purchased: 75.00 kg
+Total sold: 48.00 kg
+Total spoiled: 6.00 kg
+Average sales per record: 9.60 kg
+Latest closing stock: 21.00 kg
+Estimated next-day demand: 11.52 kg
+Suggested purchase: 0.00 kg
+```
+
+Note: The above output is from the sample dataset used during development. Replace it with output generated using the final genuine fieldwork dataset before submission.
+
+## 12. Limitations
+
+- Demand forecasting currently uses a simple average-based calculation with a 20% safety allowance.
+- The forecasting method is not a trained machine learning model.
+- Forecast accuracy depends on the quality and quantity of historical data.
+- Unexpected changes in weather, seasonal demand and market prices are not automatically considered.
+- The current demonstration login is not production-grade authentication.
+- The system requires further testing with larger real-world datasets.
+
+## 13. Demo Video
+
+**Project Demonstration:** [Add your uploaded demo video link here]
+
+The demonstration will cover:
+
+1. Manager demonstration login.
+2. Dashboard overview.
+3. Fruit inventory management.
+4. Purchase and sales recording.
+5. Spoilage management.
+6. Demand analysis and restocking recommendations.
+
+## 14. Research and Fieldwork Documentation
+
+- [Problem Research](research.md)
+- [Fieldwork Documentation](fieldwork.md)
+- [Data Collection Method](data_collection.md)
+- [Collected Dataset](data.csv)
+- [Project Reflection](reflection.md)
