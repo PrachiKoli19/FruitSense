@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FruitSense — Fruit Inventory, Sales & Demand Intelligence
 
 A complete, runnable full-stack implementation based on the supplied FruitSense guide.
@@ -114,3 +115,6 @@ Create the PostgreSQL database `fruitsense` before starting the backend.
 - Expiry dates are used for FEFO allocation. Purchases with no expiry date use a calculated date based on the vendor's spoilage-days setting.
 - The forecasting engine uses a weighted moving average over recent daily sales. It is a practical baseline, not a trained machine-learning model.
 - This is a demo-ready project foundation. Before production deployment, add authentication, role-based authorization, audit logging, backups, deployment configuration and stricter operational monitoring.
+=======
+# FruitSense
+>>>>>>> origin/main
