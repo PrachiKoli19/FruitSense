@@ -85,10 +85,13 @@ The collected data will be organized in a CSV file and used by FruitSense to ana
 
 ## 5. Evidence
 
-The following photographs will be included as evidence of the field visit, subject to permission from the shop owner.
+Two photographs were captured during the field visit
+to Shree Fruit Center with the shop owner's permission.
 
-- **Photograph 1:** `evidence/shop-photo-1.jpg`
-- **Photograph 2:** `evidence/shop-photo-2.jpg`
+1. shop-photo-1.jpg – Shop and fruit display.
+2. shop-photo-2.jpg – Fieldwork observation.
+
+The photographs document the actual field visit.
 
 ## 6. How the Data Was Collected
 
